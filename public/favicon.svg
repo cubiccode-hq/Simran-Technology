@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#06080C"/>
+  <!-- Girder -->
+  <rect x="8" y="16" width="48" height="7" rx="1.5" fill="#F5A02D"/>
+  <g fill="#06080C" opacity="0.55">
+    <rect x="11" y="16" width="2" height="7"/>
+    <rect x="18" y="16" width="2" height="7"/>
+    <rect x="25" y="16" width="2" height="7"/>
+    <rect x="32" y="16" width="2" height="7"/>
+    <rect x="39" y="16" width="2" height="7"/>
+    <rect x="46" y="16" width="2" height="7"/>
+  </g>
+  <!-- Trolley -->
+  <rect x="26" y="24" width="12" height="7" rx="1.5" fill="#DBE1EA"/>
+  <!-- Rope -->
+  <rect x="31" y="31" width="2" height="13" fill="#DBE1EA"/>
+  <!-- Hook -->
+  <path d="M32 44c-5 0-8 3.4-8 7.6 0 3.2 2.4 5.6 5.4 5.6 2.8 0 5-2 5-4.8 0-2.4-1.7-4-3.8-4"
+        fill="none" stroke="#F5A02D" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

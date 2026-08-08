@@ -1,0 +1,17 @@
+{
+  "name": "Simran Technology — Cranes & Components",
+  "short_name": "Simran Technology",
+  "description": "Electric hoists, EOT and gantry cranes, jib cranes, winches and crane components manufactured in Belgaum.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06080c",
+  "theme_color": "#06080c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   DESIGN TOKENS — light "catalog" theme
+   Mirrors the printed manual: white pages, deep industrial blue
+   header bands (#0B5FA5), orange section labels (#F5A02D),
+   crane yellow machinery.
+   ============================================================ */
+@theme {
+  /* Ink ramp — dark text on light surfaces (950 darkest) */
+  --color-ink-950: #080c14;
+  --color-ink-900: #0e1420;
+  --color-ink-800: #17202f;
+  --color-ink-700: #222d40;
+  --color-ink-600: #33415a;
+  --color-ink-500: #4d5d78;
+  --color-ink-400: #6b7b95;
+  --color-ink-300: #8f9db4;
+  --color-ink-200: #b9c4d4;
+  --color-ink-100: #d8dfe9;
+  --color-ink-50: #eaeff5;
+
+  /* Paper surfaces */
+  --color-paper: #ffffff;
+  --color-paper-50: #f8fafc;
+  --color-paper-100: #f1f5fa;
+  --color-paper-200: #e6ecf4;
+
+  /* Brand amber — the manual's section-label orange */
+  --color-brand-50: #fff8ec;
+  --color-brand-100: #feedd2;
+  --color-brand-200: #fdd89c;
+  --color-brand-300: #fbc169;
+  --color-brand-400: #f9ad42;
+  --color-brand-500: #f5a02d;
+  --color-brand-600: #de8615;
+  --color-brand-700: #b56811;
+  --color-brand-800: #8a4f10;
+  --color-brand-900: #5e360c;
+
+  /* Azure — the manual's header-band blue */
+  --color-azure-50: #eaf4fd;
+  --color-azure-100: #cfe6fa;
+  --color-azure-200: #9ccaf4;
+  --color-azure-300: #64acec;
+  --color-azure-400: #3690e2;
+  --color-azure-500: #1273c9;
+  --color-azure-600: #0b5fa5;
+  --color-azure-700: #094b83;
+  --color-azure-800: #073a66;
+  --color-azure-900: #052846;
+
+  /* Crane yellow — machine accent, used sparingly */
+  --color-crane-400: #ffd633;
+  --color-crane-500: #ffc800;
+
+  /* Typography */
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Technical labels — spec keys, dimension marks, chapter numbers. System
+     stack, so it costs no extra network request. */
+  --font-tech: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid type scale */
+  --text-display: clamp(2.75rem, 1.1rem + 6.6vw, 7.5rem);
+  --text-h1: clamp(2.25rem, 1.25rem + 4vw, 4.75rem);
+  /* Hero headline tracks viewport HEIGHT as well as width, so a short
+     laptop (1440x720) shrinks the type instead of overflowing the fold.
+     The vw term is tuned so "Cranes & Components" always clears the copy
+     column on one line from 1024px up — see the nowrap in Hero. */
+  --text-hero: clamp(2.25rem, min(4.6vw, 9vh), 4.75rem);
+  --text-h2: clamp(1.875rem, 1.15rem + 2.9vw, 3.5rem);
+  --text-h3: clamp(1.375rem, 1.05rem + 1.3vw, 2.125rem);
+  --text-h4: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+
+  /* Radii */
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Motion durations — one scale, so every transition in the system agrees.
+     UI feedback stays under 300ms; only decorative reveals exceed it. */
+  --duration-tap: 120ms;
+  --duration-hover: 220ms;
+  --duration-ui: 300ms;
+  --duration-reveal: 700ms;
+
+  --breakpoint-xs: 25rem;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--color-paper-50);
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper-50);
+    color: var(--color-ink-700);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    text-wrap: balance;
+    color: var(--color-ink-950);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azure-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-brand-500) 80%, transparent);
+    color: var(--color-ink-950);
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper-100);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-200);
+    border-radius: 999px;
+    border: 3px solid var(--color-paper-100);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-300);
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@layer utilities {
+  .container-x {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 3rem;
+    }
+  }
+
+  .section-y {
+    padding-block: clamp(4.5rem, 3rem + 7vw, 10rem);
+  }
+
+  /* Orange uppercase label, as printed above each block in the manual */
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brand-800);
+  }
+
+  .text-accent {
+    color: var(--color-brand-700);
+  }
+
+  /* Blue header band, as used across the manual's product pages */
+  .catalog-band {
+    background: var(--color-azure-600);
+    color: #ffffff;
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--color-paper) 74%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid color-mix(in oklab, var(--color-ink-950) 8%, transparent);
+  }
+
+  .glass-strong {
+    background: color-mix(in oklab, var(--color-paper) 90%, transparent);
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    border: 1px solid color-mix(in oklab, var(--color-ink-950) 9%, transparent);
+  }
+
+  .text-gradient-steel {
+    background: linear-gradient(180deg, var(--color-ink-950) 32%, var(--color-ink-600) 128%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-ink-950) 12%, transparent) 18%,
+      color-mix(in oklab, var(--color-ink-950) 12%, transparent) 82%,
+      transparent
+    );
+  }
+
+  /* Layered, low-saturation elevation tuned for light surfaces */
+  .elev-1 {
+    box-shadow:
+      0 1px 2px rgb(13 32 64 / 0.05),
+      0 4px 14px -4px rgb(13 32 64 / 0.08);
+  }
+  .elev-2 {
+    box-shadow:
+      0 1px 3px rgb(13 32 64 / 0.06),
+      0 14px 38px -10px rgb(13 32 64 / 0.14);
+  }
+  .elev-glow {
+    box-shadow:
+      0 14px 34px -12px color-mix(in oklab, var(--color-brand-600) 52%, transparent),
+      0 1px 3px rgb(13 32 64 / 0.1);
+  }
+  .elev-glow-blue {
+    box-shadow:
+      0 14px 34px -12px color-mix(in oklab, var(--color-azure-600) 52%, transparent),
+      0 1px 3px rgb(13 32 64 / 0.1);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-ink-950) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-ink-950) 6%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-fine {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-ink-950) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-ink-950) 4%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Product stage — where the cut-out renders sit */
+  .plate {
+    background: radial-gradient(118% 100% at 50% 0%, #ffffff 0%, #f2f5fa 56%, #e4eaf3 100%);
+  }
+
+  .plate-blue {
+    background: radial-gradient(118% 100% at 50% 0%, #ffffff 0%, #eaf2fb 54%, #d8e6f6 100%);
+  }
+
+  /* ----------------------------------------------------------------
+     TECHNICAL LANGUAGE
+     The catalog is an engineering document, so the UI borrows its
+     vocabulary: mono spec keys, dimension ticks, hairline rules.
+     ---------------------------------------------------------------- */
+
+  /* Mono key used for spec labels and chapter marks. Tabular figures keep
+     columns of numbers aligned. */
+  .tech-label {
+    font-family: var(--font-tech);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  /* ----------------------------------------------------------------
+     SURFACES
+     One panel definition instead of six repeated utility classes per card.
+     ---------------------------------------------------------------- */
+  .panel {
+    background: var(--color-paper);
+    border: 1px solid color-mix(in oklab, var(--color-ink-950) 8%, transparent);
+    border-radius: var(--radius-card);
+    box-shadow:
+      0 1px 2px rgb(13 32 64 / 0.05),
+      0 4px 14px -4px rgb(13 32 64 / 0.08);
+  }
+
+  .panel-muted {
+    background: var(--color-paper-50);
+    border: 1px solid color-mix(in oklab, var(--color-ink-950) 7%, transparent);
+    border-radius: var(--radius-card);
+  }
+
+  /* The shared card interaction: rise, warm the border, deepen the shadow. */
+  .panel-lift {
+    transition:
+      transform var(--duration-ui) var(--ease-out-quart),
+      border-color var(--duration-ui) var(--ease-out-quart),
+      box-shadow var(--duration-ui) var(--ease-out-quart);
+  }
+  .panel-lift:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--color-azure-600) 32%, transparent);
+    box-shadow:
+      0 1px 3px rgb(13 32 64 / 0.06),
+      0 18px 44px -12px rgb(13 32 64 / 0.18);
+  }
+
+  /* Amber hairline that wipes in across the top edge of a card on hover. */
+  .edge-wipe {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(
+      90deg,
+      var(--color-brand-500),
+      var(--color-brand-600) 60%,
+      transparent
+    );
+    transition: transform var(--duration-reveal) var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .group:hover .edge-wipe {
+    transform: scaleX(1);
+  }
+
+  /* Oversized outlined numeral used to number sections like manual chapters. */
+  .chapter-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    -webkit-text-stroke: 1px color-mix(in oklab, var(--color-ink-950) 14%, transparent);
+    color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.028;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+  .measure-tight {
+    max-width: 52ch;
+  }
+
+  @keyframes marquee-x {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .animate-marquee {
+    animation: marquee-x var(--marquee-duration, 42s) linear infinite;
+  }
+
+  /* Slow highlight travelling across the accent word. Reduced-motion users get
+     the end frame, which parks the highlight off-screen = flat brand colour. */
+  @keyframes shimmer-x {
+    0% {
+      background-position: -140% 0;
+    }
+    100% {
+      background-position: 240% 0;
+    }
+  }
+  .text-shimmer-accent {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-700) 0%,
+      var(--color-brand-700) 38%,
+      var(--color-brand-300) 50%,
+      var(--color-brand-700) 62%,
+      var(--color-brand-700) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-x 6.5s ease-in-out infinite;
+  }
+
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  .animate-float {
+    animation: float-y var(--float-duration, 7s) ease-in-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.5;
+    }
+    70% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.6s cubic-bezier(0.24, 0.9, 0.32, 1) infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Swiper controls tuned to the catalog palette */
+.product-swiper {
+  --swiper-theme-color: var(--color-azure-600);
+  --swiper-navigation-size: 20px;
+  --swiper-pagination-bullet-inactive-color: var(--color-ink-300);
+  --swiper-pagination-bullet-inactive-opacity: 0.5;
+}
+
+/* Swiper's default arrows and bullets are 20px and 8px — under the 24px
+   minimum target size. Grow the hit area with padding and pull it back with
+   negative margin so the controls look identical but stay tappable. */
+.product-swiper .swiper-button-prev,
+.product-swiper .swiper-button-next {
+  padding: 14px;
+  margin: -14px 0 0;
+  transform: translateY(-50%);
+  top: 50%;
+}
+.product-swiper .swiper-pagination-bullet {
+  padding: 8px;
+  margin: 0 !important;
+  background-clip: content-box;
+  box-sizing: content-box;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
